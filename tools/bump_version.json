@@ -1,0 +1,45 @@
+{
+  "label": "VideoDownloader",
+  "branch": "main",
+  "changelog": "docs/ChangeLog.md",
+  "source": {
+    "cmake_project": "VideoDownloader"
+  },
+  "derived": [
+    {
+      "type": "version_file",
+      "path": "VERSION"
+    }
+  ],
+  "whats_new": "docs/WhatsNew.md",
+  "rebuild": {
+    "win32": [
+      [
+        "compilar.bat",
+        "--no-run"
+      ]
+    ],
+    "darwin": [
+      [
+        "compilar.sh",
+        "--no-run"
+      ]
+    ]
+  },
+  "final": {
+    "win32": {
+      "command": [
+        "instalador.bat",
+        "--publish"
+      ],
+      "question": "Correr instalador.bat --publish (instalador y release v{version} de Windows)"
+    },
+    "darwin": {
+      "command": [
+        "deploy.sh",
+        "--publish"
+      ],
+      "question": "Publicar los archivos de macOS en el release v{version} (./deploy.sh --publish)"
+    }
+  }
+}
