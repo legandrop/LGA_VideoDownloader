@@ -41,7 +41,7 @@ instalador_local.bat      # Windows: compila y arma el instalador, sin Git ni Gi
 
 ### Versión y bump
 
-La versión va de a milésimos (`1.000`, `1.001`...) y se sube a mano. `CMakeLists.txt` y `VERSION` guardan la última versión **publicada**; el primer `vX.YYY:` de `docs/ChangeLog.md` es la versión **en desarrollo**, donde se juntan las entradas hasta el próximo release. `bump_version.bat` (macOS: `./bump_version.sh`) sube `CMakeLists.txt` y `VERSION` a la del changelog, commitea, pushea y ofrece publicar; `--check` solo verifica que los tres coincidan y que el bump esté commiteado. Sin Python: la lógica está en `tools/bump_version.ps1` y en el `.sh`.
+La versión va de a centésimos (`1.00`, `1.01`...) y se sube a mano; las comparaciones rellenan el minor a tres cifras (`0.95` = `0.950`). `CMakeLists.txt` y `VERSION` guardan la última versión **publicada**; el primer `vX.YY:` de `docs/ChangeLog.md` es la versión **en desarrollo**, donde se juntan las entradas hasta el próximo release. `bump_version.bat` (macOS: `./bump_version.sh`) sube `CMakeLists.txt` y `VERSION` a la del changelog, commitea, pushea, pregunta si recompilar la build de desarrollo (`compilar.bat --no-run`, para que el número nuevo llegue al binario; `--rebuild` / `--no-rebuild` no preguntan) y ofrece publicar; `--check` solo verifica que los tres coincidan y que el bump esté commiteado. Sin Python: la lógica está en `tools/bump_version.ps1` y en el `.sh`.
 
 ### Publicar un release
 

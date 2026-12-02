@@ -10,7 +10,7 @@ platforms: [win, mac]
 
 ## Unreleased
 
-## v1.000
+## v1.00
 - [new] VimeoDownloader ahora es LGA VideoDownloader, una app rehecha que baja de YouTube, Vimeo, SoundCloud, Instagram y la mayoría de los demás sitios de video y audio.
 - [new][win] Una extensión para Chrome, Brave y Edge le manda a la app, con un clic, la página que estás mirando junto con tu sesión, así los videos privados o para miembros se bajan sin exportar cookies. En Settings está cómo instalarla.
 - [new] Podés pegar varios links juntos, o cualquier texto que los tenga: cada link pasa a ser una tarjeta en la cola, con su progreso, su botón para cancelar y su reintento.

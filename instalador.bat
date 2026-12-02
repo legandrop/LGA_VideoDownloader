@@ -99,7 +99,8 @@ for /f "tokens=1 delims=:" %%L in ('findstr /r /b /c:"v[0-9][0-9.]*[ ]*:" "docs\
 if not defined CL_VERSION goto :publish_menu_gh
 set "CL_VERSION=%CL_VERSION:v=%"
 set "CL_VERSION=%CL_VERSION: =%"
-powershell -NoProfile -Command "try { if ([version]$env:CL_VERSION -gt [version]$env:APP_VERSION.Trim()) { exit 0 } } catch {}; exit 1"
+REM Minor rellenado a la derecha a tres cifras, como el auto-update: 1.01 vale 1.010 (nunca [version]).
+powershell -NoProfile -Command "try { function K($v) { $p = $v.Trim().Split('.'); [int]$p[0] * 1000 + [int]$p[1].PadRight(3, '0') }; if ((K $env:CL_VERSION) -gt (K $env:APP_VERSION)) { exit 0 } } catch {}; exit 1"
 if not errorlevel 1 set "CL_AHEAD=1"
 :publish_menu_gh
 call :gh_detect
@@ -183,7 +184,8 @@ if errorlevel 1 (
 )
 echo.
 echo Bump a v%CL_VERSION% [commit + push]...
-call "%SCRIPT_DIR%bump_version.bat" --commit --no-publish
+REM --no-rebuild: aca se compila despues el Release del instalador; la build de desarrollo no hace falta.
+call "%SCRIPT_DIR%bump_version.bat" --commit --no-rebuild --no-publish
 if errorlevel 1 (
     echo ERROR: el bump fallo [ver arriba].
     call :read_version
