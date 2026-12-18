@@ -63,17 +63,23 @@ sleep 1
 
 # Crear directorio de compilación si no existe
 mkdir -p "$BUILD_DIR"
+# Un Xcode nuevo borra el SDK versionado que quedo en la cache (MacOSX27.2.sdk): se reconfiguran el
+# arbol y sus sub-builds con el MacOSX.sdk sin version antes de compilar. Pieza copiada de la Base
+# (LGA_Base_QT_C_Py, docs/Doc_SDK_Mac_Xcode.md).
+./tools/macos/lga_mac_sdk.sh "$PWD/$BUILD_DIR" || { echo "Error reparando el SDK de macOS en $BUILD_DIR"; exit 1; }
 cd "$BUILD_DIR"
 
 # Configurar el proyecto con Qt de Homebrew (compatible con macOS Tahoe)
 # Usar solo arquitectura ARM64 ya que Qt de Homebrew solo soporta ARM64
 export CMAKE_PREFIX_PATH="/opt/homebrew"
 export Qt6_DIR="/opt/homebrew/lib/cmake/Qt6"
-SDK_PATH="$(xcrun --sdk macosx --show-sdk-path)"
+# El SDK SIN version (MacOSX.sdk): `xcrun --show-sdk-path` da la ruta versionada, que desaparece con
+# el proximo Xcode.
+SDK_PATH="$(../tools/macos/lga_mac_sdk.sh --print-sdk)"
 if [ -d "$SDK_PATH" ]; then
     export SDKROOT="$SDK_PATH"
 else
-    echo "Advertencia: SDK de macOS no encontrado vía xcrun."
+    echo "Advertencia: SDK de macOS (MacOSX.sdk) no encontrado."
 fi
 
 cmake .. -G "Unix Makefiles" \

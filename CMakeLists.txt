@@ -1,4 +1,5 @@
 cmake_minimum_required(VERSION 3.16)
+include("${CMAKE_CURRENT_LIST_DIR}/cmake/LgaMacSdk.cmake")  # SDK de macOS sin version: actualizar Xcode no rompe el build
 project(VideoDownloader VERSION 0.95 LANGUAGES CXX)
 
 set(CMAKE_CXX_STANDARD 17)

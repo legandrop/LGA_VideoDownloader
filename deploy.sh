@@ -146,11 +146,13 @@ fi
 export CMAKE_PREFIX_PATH="$QT_PATH"
 export Qt6_DIR="$QT_PATH/lib/cmake/Qt6"
 export PATH="$QT_PATH/bin:$PATH"
-SDK_PATH="$(xcrun --sdk macosx --show-sdk-path)"
+# El SDK SIN version (MacOSX.sdk): `xcrun --show-sdk-path` da la ruta versionada, que desaparece con
+# el proximo Xcode (docs/Doc_SDK_Mac_Xcode.md de LGA_Base_QT_C_Py).
+SDK_PATH="$("$(dirname "$0")/tools/macos/lga_mac_sdk.sh" --print-sdk)"
 if [ -d "$SDK_PATH" ]; then
     export SDKROOT="$SDK_PATH"
 else
-    echo "Advertencia: SDK de macOS no encontrado vía xcrun."
+    echo "Advertencia: SDK de macOS (MacOSX.sdk) no encontrado."
 fi
 
 # Crear directorio de implementación si no existe
